@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grano &amp; Racimo · Catálogo digital de arroz y plátano</title>
+<meta name="description" content="Catálogo digital interactivo de insumos de arroz y plátano para personas naturales y empresas, con simulador de costos de producción.">
+
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./estilos/index.css">
+</head>
+<body>
+
+<div class="auth-gate" id="authGate">
+  <div class="auth-card">
+    <p class="eyebrow">Grano &amp; Racimo</p>
+    <h2 id="authTitulo">Iniciar sesión</h2>
+    <p class="section__lead auth-card__lead">Ingresa con tu correo y contraseña para ver el catálogo y el simulador de costos.</p>
+
+    <div class="auth-tabs" role="tablist" aria-label="Elegir acceso o registro">
+      <button type="button" class="auth-tab is-active" id="tabLogin" role="tab" aria-selected="true">Iniciar sesión</button>
+      <button type="button" class="auth-tab" id="tabRegistro" role="tab" aria-selected="false">Crear cuenta</button>
+    </div>
+
+    <form class="auth-form" id="authForm" novalidate>
+      <div class="field">
+        <label for="edtemail">Correo electrónico</label>
+        <input type="email" id="edtemail" placeholder="nombre@correo.com" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="edtpassword">Contraseña</label>
+        <input type="password" id="edtpassword" placeholder="Mínimo 6 caracteres" autocomplete="current-password" minlength="6" required>
+      </div>
+
+      <button type="button" class="btn btn--primary auth-form__submit" id="btnlogin">Entrar</button>
+      <button type="button" class="btn btn--ghost-oscuro auth-form__submit" id="btnsave" hidden>Registrarme</button>
+    </form>
+
+    <p id="estado" class="auth-estado" role="status" aria-live="polite"></p>
+  </div>
+</div>
+
+<header class="topbar" id="topbar" hidden>
+  <div class="topbar__inner">
+    <a href="#inicio" class="brand" aria-label="Grano y Racimo, inicio">
+      <span>Grano <em>&amp;</em> Racimo</span>
+    </a>
+
+    <nav class="mainnav" id="mainnav">
+      <a href="#inicio">Inicio</a>
+      <a href="#tips">Tips</a>
+      <a href="#promociones">Ofertas</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#simulador">Simulador</a>
+      <a href="#contacto">Contacto</a>
+      <button type="button" class="btn btn--chico btn--ghost-oscuro navlogout" id="btnout">Salir</button>
+    </nav>
+
+    <button class="navtoggle" id="navtoggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainnav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div id="appContent" hidden>
+
+<section class="hero" id="inicio">
+  <div class="hero__furrow" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <div class="hero__text">
+      <p class="eyebrow">Catálogo digital · Insumos para arroz y plátano</p>
+      <h1>Los insumos para tu cosecha de arroz y plátano, organizados en un solo lugar.</h1>
+      <p class="hero__lead">
+        Semillas, fertilizantes y fitosanitarios para arroz y plátano —para la
+        parcela o para la empresa— y un simulador para calcular, antes de
+        sembrar, cuánto cuesta realmente producir cada hectárea.
+      </p>
+      <div class="hero__cta">
+        <a href="#catalogo" class="btn btn--primary">Ver catálogo</a>
+        <a href="#simulador" class="btn btn--ghost">Calcular costos de siembra</a>
+      </div>
+      <div class="hero__stats">
+        <div><strong>2</strong><span>líneas de producto</span></div>
+        <div><strong>2</strong><span>perfiles de comprador</span></div>
+        <div><strong>1</strong><span>simulador de costos</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section section--tips" id="tips">
+  <div class="section__inner">
+    <p class="eyebrow">Antes de sembrar</p>
+    <h2>Tips de tierra y cosecha para Casanare</h2>
+    <p class="section__lead">Datos rápidos sobre el suelo y las épocas de siembra y cosecha de arroz y plátano, pensados para el clima y las sabanas de Casanare.</p>
+
+    <div class="tips-carrusel">
+      <div class="tips-carrusel__tarjeta" id="tipsTarjeta"></div>
+      <div class="tips-carrusel__dots" id="tipsDots"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--promo" id="promociones">
+  <div class="section__inner">
+    <p class="eyebrow">Oferta de la semana</p>
+    <h2>Insumos con descuento esta semana</h2>
+    <p class="section__lead">Un producto de arroz y uno de plátano en oferta. Haz clic para verlo en el catálogo.</p>
+
+    <div class="promo-carrusel">
+      <button type="button" class="promo-carrusel__flecha promo-carrusel__flecha--prev" id="promoPrev" aria-label="Oferta anterior">&#10094;</button>
+
+      <div class="promo-carrusel__ventana">
+        <div class="promo-carrusel__pista" id="promoPista"></div>
+      </div>
+
+      <button type="button" class="promo-carrusel__flecha promo-carrusel__flecha--next" id="promoNext" aria-label="Oferta siguiente">&#10095;</button>
+    </div>
+
+    <div class="promo-carrusel__dots" id="promoDots"></div>
+  </div>
+</section>
+
+<section class="section" id="catalogo">
+  <div class="section__inner">
+    <p class="eyebrow">Catálogo</p>
+    <h2>Insumos para sembrar arroz y plátano</h2>
+    <p class="section__lead">Semillas, fertilizantes y fitosanitarios para el cultivo de arroz y plátano. Filtra por cultivo y por a quién va dirigido; los precios son referenciales y varían según proveedor y presentación.</p>
+
+    <div class="filters">
+      <div class="filters__group" role="group" aria-label="Filtrar por cultivo">
+        <button class="chip is-active" data-filter-cultivo="todos">Todos</button>
+        <button class="chip" data-filter-cultivo="arroz">Arroz</button>
+        <button class="chip" data-filter-cultivo="platano">Plátano</button>
+      </div>
+      <div class="filters__group filters__group--toggle" role="group" aria-label="Filtrar por perfil de comprador">
+        <button class="chip chip--outline is-active" data-filter-perfil="todos">Todos los perfiles</button>
+        <button class="chip chip--outline" data-filter-perfil="natural">Persona natural</button>
+        <button class="chip chip--outline" data-filter-perfil="empresa">Empresa</button>
+      </div>
+    </div>
+
+    <div class="cards" id="cards"></div>
+
+    <div class="catalogo-divisor">
+      <p class="eyebrow">Aparte de los insumos</p>
+      <h3>Herramientas</h3>
+      <p class="section__lead">Herramientas de uso manual y motorizado para el trabajo en campo, tanto en arroz como en plátano.</p>
+    </div>
+
+    <div class="cards cards--herramientas" id="cardsHerramientas"></div>
+  </div>
+</section>
+
+<section class="section section--dark" id="simulador">
+  <div class="section__inner">
+    <p class="eyebrow">Simulador</p>
+    <h2>Planifica tus costos de producción</h2>
+    <p class="section__lead">Antes de sembrar, estima cuánto vas a invertir por hectárea, cuánto te va a costar cada kilo y qué margen te deja el precio de venta.</p>
+
+    <div class="simulador">
+      <form class="simulador__form" id="simForm" novalidate>
+
+        <div class="field">
+          <label for="cultivo">Cultivo</label>
+          <select id="cultivo" name="cultivo">
+            <option value="arroz">Arroz</option>
+            <option value="platano">Plátano</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="area">Área a sembrar (hectáreas)</label>
+          <input type="number" id="area" name="area" min="0.1" step="0.1" value="1" required>
+        </div>
+
+        <div class="field-group">
+          <p class="field-group__title">Costos por hectárea (COP)</p>
+
+          <div class="field">
+            <label for="semilla">Semilla o material vegetal</label>
+            <input type="number" id="semilla" name="semilla" min="0" step="1000" value="450000">
+            <p class="field__hint">Selecciona productos de la tienda para calcular este valor automáticamente, o edítalo a mano.</p>
+            <div class="catalogo-selector" data-tipo="semilla">
+              <div class="catalogo-selector__fila">
+                <select id="selSemilla" aria-label="Elegir semilla o material vegetal del catálogo"></select>
+                <input type="number" id="cantSemilla" min="0" step="1" placeholder="Cant." aria-label="Cantidad por hectárea">
+                <button type="button" class="btn btn--chico" id="btnAddSemilla">Agregar</button>
+              </div>
+              <ul class="catalogo-selector__lista" id="listaSemilla"></ul>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="preparacion">Preparación de tierra</label>
+            <input type="number" id="preparacion" name="preparacion" min="0" step="1000" value="600000">
+          </div>
+          <div class="field">
+            <label for="manoObra">Mano de obra</label>
+            <input type="number" id="manoObra" name="manoObra" min="0" step="1000" value="900000">
+          </div>
+
+          <div class="field">
+            <label for="insumos">Fertilizantes y fitosanitarios</label>
+            <input type="number" id="insumos" name="insumos" min="0" step="1000" value="750000">
+            <p class="field__hint">Elige los fertilizantes o fitosanitarios de la tienda que vas a usar por hectárea; los precios ya incluyen el descuento vigente.</p>
+            <div class="catalogo-selector" data-tipo="insumos">
+              <div class="catalogo-selector__fila">
+                <select id="selInsumos" aria-label="Elegir fertilizante o fitosanitario del catálogo"></select>
+                <input type="number" id="cantInsumos" min="0" step="1" placeholder="Cant." aria-label="Cantidad por hectárea">
+                <button type="button" class="btn btn--chico" id="btnAddInsumos">Agregar</button>
+              </div>
+              <ul class="catalogo-selector__lista" id="listaInsumos"></ul>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="otros">Otros costos (transporte, empaque)</label>
+            <input type="number" id="otros" name="otros" min="0" step="1000" value="250000">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <p class="field-group__title">Cosecha y venta esperadas</p>
+          <div class="field">
+            <label for="rendimiento" id="labelRendimiento">Rendimiento esperado (kg por hectárea)</label>
+            <input type="number" id="rendimiento" name="rendimiento" min="1" step="10" value="5500">
+          </div>
+          <div class="field">
+            <label for="precioVenta" id="labelPrecio">Precio de venta esperado (COP por kg)</label>
+            <input type="number" id="precioVenta" name="precioVenta" min="0" step="50" value="2600">
+          </div>
+        </div>
+      </form>
+
+      <div class="simulador__resultado" id="resultado" aria-live="polite">
+
+        <div class="resultado__top">
+          <div class="resultado__pill" id="resultadoPill">Resultado estimado</div>
+          <p class="resultado__sub">Para <span id="resArea">1</span> ha de <span id="resCultivo">arroz</span></p>
+        </div>
+
+        <div class="resultado__grid">
+          <div class="resultado__cifra">
+            <span class="resultado__label">Costo total de producción</span>
+            <span class="resultado__valor" id="resCostoTotal">$0</span>
+          </div>
+          <div class="resultado__cifra">
+            <span class="resultado__label">Costo por kilo producido</span>
+            <span class="resultado__valor" id="resCostoKg">$0</span>
+          </div>
+          <div class="resultado__cifra">
+            <span class="resultado__label">Producción total estimada</span>
+            <span class="resultado__valor" id="resProduccion">0 kg</span>
+          </div>
+          <div class="resultado__cifra">
+            <span class="resultado__label">Ingreso estimado por venta</span>
+            <span class="resultado__valor" id="resIngreso">$0</span>
+          </div>
+        </div>
+
+        <div class="resultado__utilidad" id="resUtilidadBox">
+          <span class="resultado__label">Utilidad estimada</span>
+          <span class="resultado__valor resultado__valor--grande" id="resUtilidad">$0</span>
+          <span class="resultado__margen" id="resMargen">0% de margen</span>
+        </div>
+
+        <div class="desglose">
+          <p class="desglose__title">Desglose del costo por hectárea</p>
+          <div class="desglose__barra" id="barraSemilla"><div class="desglose__fill" data-cat="semilla"></div><span></span></div>
+          <div class="desglose__barra" id="barraPreparacion"><div class="desglose__fill" data-cat="preparacion"></div><span></span></div>
+          <div class="desglose__barra" id="barraManoObra"><div class="desglose__fill" data-cat="manoObra"></div><span></span></div>
+          <div class="desglose__barra" id="barraInsumos"><div class="desglose__fill" data-cat="insumos"></div><span></span></div>
+          <div class="desglose__barra" id="barraOtros"><div class="desglose__fill" data-cat="otros"></div><span></span></div>
+        </div>
+
+        <p class="resultado__nota">Esta simulación es una estimación de referencia y no reemplaza un estudio financiero detallado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" id="contacto">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <span class="brand__wordmark">Grano <em>&amp;</em> Racimo</span>
+      <p>Catálogo digital de insumos de arroz y plátano para personas naturales y empresas.</p>
+    </div>
+    <div class="footer__contact">
+      <p class="footer__title">Contacto</p>
+      <p>correo@granoyracimo.co</p>
+      <p>Yopal, Casanare · Colombia</p>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <p>&copy; 2026 Grano &amp; Racimo. Proyecto de catálogo digital interactivo.</p>
+  </div>
+</footer>
+
+</div>
+
+<script src="./controllers/script.js"></script>
+<script type="module" src="./controllers/authentication.js"></script>
+</body>
+</html>
